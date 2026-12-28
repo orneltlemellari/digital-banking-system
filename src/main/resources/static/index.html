@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ledger / Transfer simulator</title>
+  <link rel="stylesheet" href="ledger.css" />
+  <header>
+    <strong><b>≋</b> Ledger</strong><small>SIMULATOR · VIRTUAL EUR</small
+    ><button hidden id="exit">Sign out</button>
+  </header>
+  <main>
+    <section id="welcome" hidden>
+      <h1>Money in motion.</h1>
+      <p>
+        Practice transfers with three virtual accounts. Use a fictional name and
+        a unique test password.
+      </p>
+      <form id="access">
+        <label
+          >Username<input
+            required
+            pattern="[a-zA-Z0-9_]{3,32}"
+            maxlength="32"
+            name="username"
+            autocomplete="username"
+        /></label>
+        <label
+          >Test password · 10 or more characters<input
+            required
+            type="password"
+            name="password"
+            minlength="10"
+            autocomplete="off"
+        /></label>
+        <button value="login">Sign in</button>
+        <button class="accent" value="register">Create demo account</button>
+      </form>
+    </section>
+    <div id="desk" hidden>
+      <h1>Account overview</h1>
+      <div id="balances"></div>
+      <div class="columns">
+        <section>
+          <h2>Move money</h2>
+          <form id="move">
+            <label>From<select name="debit"></select></label>
+            <label>To<select name="credit"></select></label>
+            <label
+              >Amount in EUR<input
+                name="amount"
+                required
+                type="number"
+                min="0.01"
+                step="0.01"
+                max="1600"
+                placeholder="0.00"
+            /></label>
+            <button class="accent">Transfer funds →</button>
+          </form>
+        </section>
+        <section>
+          <div class="line">
+            <h2>Statement</h2>
+            <button id="print">Print / PDF</button>
+          </div>
+          <p id="empty">
+            No transfers yet. Move a small amount to see your first entry.
+          </p>
+          <div id="history"></div>
+        </section>
+      </div>
+    </div>
+    <p role="status"></p>
+  </main>
+  <script src="ledger.js"></script>
+</html>
